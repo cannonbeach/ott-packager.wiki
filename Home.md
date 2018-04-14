@@ -52,7 +52,6 @@ TODO
 
 Features List
 -------------------------
-Language code passthrough to manifest
 
 MP4 output mode (HLS and DASH)
 

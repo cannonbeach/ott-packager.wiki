@@ -12,9 +12,9 @@ cannonbeach@insanitywave:$ sudo apt install git
 
 cannonbeach@insanitywave:$ sudo apt install build-essential
 
-cannonbeach@insanitywave:$ git clone https://github.com/cannonbeach/ott-streaming-packager.git
+cannonbeach@insanitywave:$ git clone https://github.com/cannonbeach/ott-packager.git
 
-cannonbeach@insanitywave:$ cd ott-streaming-packager
+cannonbeach@insanitywave:$ cd ott-packager
 
 cannonbeach@insanitywave:$ make
 

@@ -4,9 +4,9 @@ cannonbeach@insanitywave:$ sudo apt-get update
 cannonbeach@insanitywave:$ sudo apt-get upgrade
 cannonbeach@insanitywave:$ sudo apt-get install apache2
 
-Reading package lists... Done
-Building dependency tree       
-Reading state information... Done
+Reading package lists... Done<br>
+Building dependency tree<br>
+Reading state information... Done<br>
 The following NEW packages will be installed:
   apache2
 0 upgraded, 1 newly installed, 0 to remove and 10 not upgraded.

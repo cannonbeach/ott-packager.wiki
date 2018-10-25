@@ -140,10 +140,6 @@ Blackout<br>
 Dynamic segment sizes<br>
 <br>
 
-Hardware Recommendations
-------------------------
-Since the packager is not providing any video decoding/encoding service, the hardware requirements are extremely minimal.  If you run the your origin server on the same system as the packager, then you may need some additional network and/or disk capacity to guarantee a certain level of throughput.  
-
 Commercial Usage
 ----------------
 The application is free to use for commercial and/or private deployments.  I do offer fee based consulting so please send me an email if you are interested in retaining me for any support issues or feature development.  I have several support models available and can provide more details upon request.  You can reach me at: cannonbeachgoonie@gmail.com

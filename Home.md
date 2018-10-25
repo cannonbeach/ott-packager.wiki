@@ -92,8 +92,8 @@ cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev e
 
 Troubleshooting
 ---------------
-The following methods are useful to diagnose issues:
-
+The following methods are useful to diagnose issues:<br>
+<br>
 1. Check for streaming network traffic<br>
 You can use tcpdump (or wireshark) to see if content is coming in on the network.<br>
 To see all of the UDP traffic on a specific network interface<br>

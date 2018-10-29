@@ -1,7 +1,32 @@
 ------------
 Introduction
 ------------
-This application is used to ingest *live* MPEG2 transport streams (containing H264/HEVC video and AAC audio) carried over UDP (Multicast or Unicast) for repackaging into HTTP Live Streaming (HLS) (both TS and MP4) and DASH output container formats.  The application serves only as a repackaging solution and not as a full origin server.  If you require an origin server for your deployment, examples of basic integration with the Nginx and Apache based web servers will be provided, but full configuration of those servers are outside the scope of these instructions.
+This application is intended to serve as a reliable and scalable OTT streaming repackager to deliver content as part of an overall media streaming platform.  There are two key variations of OTT streaming technologies that this software accommodates:
+<br>
+1.  HLS (HTTP Live Streaming) - most notably developed by Apple and very widely supported<br>
+2.  DASH (Dynamic Adaptive Streaming of HTTP) - developed more traditionally by a consortium<br>
+<br>
+HLS is probably the most widely used variation and is supported by an extremely large ecosystem of devices.  It works in browsers, set top boxes, phones/tablets, etc.  DASH is also used but has a much more limited deployment footprint.  It is also much more feature rich and is difficult to easily get comprehensive player interoperability.  DASH is still not at the same level of maturity as HLS.<br>
+<br>
+The most widely supported combination of protocols and codecs is HLS with H.264 video codec and AAC audio codec.  There are some devices supporting the newer HEVC video codec (mostly targeting 4K video!) and some devices that support the AC3 audio codec as well.  VP9 and AV1 are also excellent alternative video codecs, but support for these in different end user devices is hit/miss.  HLS with H.264 video and AAC audio is the best approach to reach the largest audience and should be your primary focus for deploying a service.  Additional modes using DASH with other codecs can be included as supplemental media streams to target different devices and/or operational models, but should only be included if needed.<br>
+<br>
+With this application, you can ingest *live* MPEG2 transport streams (containing H264/HEVC video and AAC audio) carried over UDP (Multicast or Unicast) for repackaging into HTTP Live Streaming (HLS) (both TS and MP4) and DASH output container formats.  The application serves only as a repackaging solution and not as a full origin server or transcoder (at least for now!).  <br>
+<br>
+An OTT streaming platform typically has four key system components:<br>
+**1.  Encoder/Transcoder (ffmpeg or commercial encoding solution)**<br>
+The encoder/transcoder will convert the input stream into a set of output streams compatible with HLS- H.264 video streams and AAC audio streams in transport streams.<br>
+<br>
+**2.  Packager (fillet - this application)**<br>
+The packager will be responsible for fragmenting/segmenting the source stream into smaller time/frame aligned chunks of content that can easily be served through a HTTP based web server for delivery to end devices.<br>
+<br>
+**3.  Origin Server (apache or nginx)**<br>
+This server is responsible for caching all of the content that the packager produces and makes it readily available for the edge.  Archiving of content can be done here along with advanced PVR capabilities.<br>
+<br>
+**4.  Edge Server (apache or nginx)**<br>
+This server is responsible for caching and delivering all of the content to the end devices/players.  Ad insertion is typically done here since it can be done on a per device/user level if needed.  It is also possible to do ad insertion upstream as well, but it'll be less targeted/customized.<br>
+<br>
+If you require an origin server for your deployment, examples of basic integration with the Nginx and Apache based web servers will be provided, but full configuration of those servers are outside the scope of these instructions (at least for now).  HLS and DASH are both HTTP based and it is recommended that your service be deployed using HTTPS for best security.  ffmpeg is a free and widely used encoder/transcoder that is more than capable of producing high quality streams that can be used with fillet.  In addition, ffmpeg does have some packaging capabilities builtin and can be used for HLS based streaming/segmenting independently.<br>
+<br>
 
 Current Status Update (as of 10/25/2018)
 --------------------------------------------

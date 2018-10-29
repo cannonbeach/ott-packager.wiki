@@ -14,10 +14,11 @@ Build and save the Docker image:
 
 4.  Run the Docker image
 
-**cannonbeach@insomniacoffee:$: sudo docker run -itd --net=host -p 4000:4000 -v /var/www/html/hls:/var/www/html/hls **
-**dockerfillet**
+**cannonbeach@insomniacoffee:$: sudo docker run -itd --net=host -p 4000:4000 -v /var/www/html/hls:/var/www/html/hls dockerfillet**
 
-Misc Commands:
-sudo docker ps
-sudo docker attach
+
+Misc Commands:<br>
+sudo docker ps<br>
+sudo docker attach<br>
+
 

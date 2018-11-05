@@ -167,6 +167,8 @@ Dynamic segment sizes<br>
 
 Commercial Usage
 ----------------
-The application is free to use for commercial and/or private deployments.  I do offer fee based consulting so please send me an email if you are interested in retaining me for any support issues or feature development.  I have several support models available and can provide more details upon request.  You can reach me at: cannonbeachgoonie@gmail.com
+The application is free to use for commercial and/or private deployments.
+
+I do offer fee based consulting so please send me an email if you are interested in retaining me for any support issues or feature development.  I have several support models available and can provide more details upon request.  You can reach me at: cannonbeachgoonie@gmail.com
 
 

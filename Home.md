@@ -28,13 +28,13 @@ This server is responsible for caching and delivering all of the content to the 
 If you require an origin server for your deployment, examples of basic integration with the Nginx and Apache based web servers will be provided, but full configuration of those servers are outside the scope of these instructions (at least for now).  HLS and DASH are both HTTP based and it is recommended that your service be deployed using HTTPS for best security.  ffmpeg is a free and widely used encoder/transcoder that is more than capable of producing high quality streams that can be used with fillet.  In addition, ffmpeg does have some packaging capabilities builtin and can be used for HLS based streaming/segmenting independently.<br>
 <br>
 
-Current Status Update (as of 10/25/2018)
+Current Status Update (as of 11/29/2018)
 --------------------------------------------
-The fillet application is intended to package live content for HLS(TS), HLS(fMP4) and DASH(fMP4) however support for all three combinations is not entirely finished.  The most complete packaging implementation is for the standard HLS(TS).  I am still adding features and debugging the fragmented MP4 output for HLS and DASH modes.  I have enabled all packaging modes by default in the application, but will soon expose these as different configuration options.  You could then run several instances of the fillet application with different parameters and output stream combinations (i.e., have a mobile stream group and a set top box stream group with some streams overlapping).  If you do run multiple instances using the same source content, you will want to receive the streams from a multicast source.
+The fillet application is intended to package live content for HLS(TS), HLS(fMP4) and DASH(fMP4) however support for all three combinations is not entirely finished.  The most complete packaging implementation is for the standard HLS(TS).  I am still adding features and debugging the fragmented MP4 output for HLS and DASH modes.  I have enabled all packaging modes by default in the application, but will soon expose these as different configuration options.  You could then run several instances of the fillet application with different parameters and output stream combinations (i.e., have a mobile stream group and a set top box stream group with some streams overlapping).  If you do run multiple instances using the same source content, you will want to receive the streams from a multicast source instead of unicast.
 
-The HLS(TS) mode is robust and is running in some production environments today.  The fragmented MP4 output modes are not fully ready for production, but feel free to experiment and provide feedback.  The HLS(TS) output mode is very reliable and can handle stream discontinuities quite well.  I started developing this packager because there wasn't anything budget friendly available that would reliably work in a production environment.  A lot of people I work with don't have million dollar budgets.  I am hoping to also make this as simple as possible to setup and use.
+The HLS(TS) mode is robust and is running in some production environments today.  The fragmented MP4 output modes are not fully ready for production, but feel free to experiment and provide feedback.  The HLS(TS) output mode is very reliable and can handle stream discontinuities quite well.  I started developing this packager because there wasn't anything budget friendly available that would reliably work in a production environment.  A lot of people I work with don't have million dollar budgets.  I am also hoping to make this as simple as possible to setup, use and deploy.  I will work on statistics collection/reporting once I get closer to an official release.  
 
-Finally, the HLS(TS) mode that is implemented in the fillet application writes out *separate* video and audio transport stream files and signals them in *separate* manifests.  I implemented the packaging of the audio and video in a file rotation so that the older files are replaced by newer files.  The rollover point is controlled in the code and is set to 128 files.  One of the additional features of the fillet application is its resiliency to source stream discontinuities and/or signal interruptions.  I take advantage of the #EXT-X-DISCONTINUITY flag in the manifest to deal with these types of situations so that the player doesn't have to restart or get into a strange state.  I am also caching some of the context data in /var/tmp with a filename of hlsmux_state_#####, where ##### is the instance identity as you will see in the usage guidelines.  If you want to restart the sequence numbering, you can delete this state file in /var/tmp when the application is not running.
+Finally, the HLS(TS) mode that is implemented in the fillet application writes out *separate* video and audio transport stream files and signals them in *separate* manifests.  I implemented the packaging of the audio and video in a file rotation so that the older files are replaced by newer files (this is so the drive doesn't fill up and doesn't have to rely on an outside script to purge old files).  The rollover point is controlled in the code and is set to 128 files.  One of the additional features of the fillet application is its resiliency to source stream discontinuities and/or signal interruptions.  I take advantage of the #EXT-X-DISCONTINUITY flag in the manifest to deal with these types of situations so that the player doesn't have to restart or get into a strange state.  I am also caching some of the context data in /var/tmp with a filename of hlsmux_state_#####, where ##### is the instance identity as you will see in the usage guidelines.  This is so that if you stop/restart the application, it will come back up right where it left off.  If you want to restart the sequence numbering, you can delete this state file in /var/tmp when the application is not running.
 
 An example of the manifest files that are written is shown below:<br>
 cannonbeach@insanitywave:$:/var/www/html/hls# more video0.m3u8<br>
@@ -148,6 +148,8 @@ to reread the /etc/sysctl.conf file.<br>
 Features TODO List
 ------------------------------
 MP4 output mode (HLS and DASH) - still finishing DASH interop<br>
+    - DASH streaming now works on Roku, but I am still having trouble with Chrome and Edge using the DASHIF player- if anyone has some ideas on what the problem might be, that would be helpful.  It appears to be related to the timing (maybe the availabilityStartTime or publish time?). <br>
+
 HEVC repackaging<br>
 Background mode (run as Linux service)<br>
 REST API<br>
@@ -163,6 +165,10 @@ Docker container deployment instructions<br>
 Ad-insert<br>
 Blackout<br>
 Dynamic segment sizes<br>
+Restart on reboot<br>
+Stats collection/monitoring<br>
+<br>
+I could also really use some test content with SCTE35.  If anyone has any, please send me an email.<br>
 <br>
 
 Commercial Usage

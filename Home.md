@@ -80,17 +80,14 @@ At the present time, only command line execution is available.
 Installation
 ------------
 The software install guide here is for Ubuntu 16.04 server only, however, you can run this on older/newer versions of Ubuntu as well as in Docker containers for AWS/Google cloud based deployments.
-
-cannonbeach@insanitywave:$ sudo apt install git
-
-cannonbeach@insanitywave:$ sudo apt install build-essential
-
-cannonbeach@insanitywave:$ git clone https://github.com/cannonbeach/ott-packager.git
-
-cannonbeach@insanitywave:$ cd ott-packager
-
-cannonbeach@insanitywave:$ make
-
+<br>
+cannonbeach@insanitywave:$ sudo apt install git<br>
+cannonbeach@insanitywave:$ sudo apt install build-essential<br>
+cannonbeach@insanitywave:$ sudo apt install libz-dev<br>
+cannonbeach@insanitywave:$ git clone https://github.com/cannonbeach/ott-packager.git<br>
+cannonbeach@insanitywave:$ cd ott-packager<br>
+cannonbeach@insanitywave:$ make<br>
+<br>
 The above steps will compile the application (it is named "fillet").  Please ensure that you already have a basic development environment setup.  
 
 The fillet application must be run as a user with *root* privileges, otherwise it will *not* work.

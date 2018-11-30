@@ -27,4 +27,4 @@ Processing triggers for systemd (229-4ubuntu21.2) ...<br>
 Processing triggers for ureadahead (0.100.0-19) ...<br>
 Setting up apache2 (2.4.18-2ubuntu3.8) ...<br>
 <br>
-TODO<br>
+Apache will serve files from /var/www/html.  You can point a web browser to the system and it will load index.html which is contained in that directory.<br>

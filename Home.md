@@ -33,7 +33,7 @@ If you require an origin server for your deployment, examples of basic integrati
 
 Current Status Update (as of 12/05/2018)
 --------------------------------------------
-The fillet application is intended to package live content for HLS(TS), HLS(fMP4) and DASH(fMP4) however support for all three combinations is not entirely finished.  The most complete packaging implementation is for the standard HLS(TS).  I am still adding features and debugging the fragmented MP4 output for HLS and DASH modes.  I have enabled all packaging modes by default in the application, but will soon expose these as different configuration options.  You could then run several instances of the fillet application with different parameters and output stream combinations (i.e., have a mobile stream group and a set top box stream group with some streams overlapping).  If you do run multiple instances using the same source content, you will want to receive the streams from a multicast source instead of unicast.
+The fillet application is intended to package live content for HLS(TS), HLS(fMP4) and DASH(fMP4).  The most complete packaging implementation is for the standard HLS(TS).  I am still adding features such as WebVTT for the fragmented MP4 based outputs.  The packaging modes need to be configured on the command line.  You could then run several instances of the fillet application with different parameters and output stream combinations (i.e., have a mobile stream group and a set top box stream group with some streams overlapping).  If you do run multiple instances using the same source content, you will want to receive the streams from a multicast source instead of unicast.
 
 The HLS(TS) mode is robust and is running in some production environments today.  The fragmented MP4 output modes are not fully ready for production, but feel free to experiment and provide feedback.  The HLS(TS) output mode is very reliable and can handle stream discontinuities quite well.  I started developing this packager because there wasn't anything budget friendly available that would reliably work in a production environment.  A lot of people I work with don't have million dollar budgets.  I am also hoping to make this as simple as possible to setup, use and deploy.  I will work on statistics collection/reporting once I get closer to an official release.  
 
@@ -105,6 +105,8 @@ usage: fillet [options]
        --segment    [SEGMENT LENGTH IN SECONDS]
        --manifest   [MANIFEST DIRECTORY "/var/www/html/hls/"]
        --identity   [RUNTIME IDENTITY - any number, but must be unique across multiple instances of fillet]
+       --hls        [ENABLE TRADITIONAL HLS TRANSPORT STREAM OUTPUT - NO ARGUMENT REQUIRED]
+       --dash       [ENABLE FRAGMENTED MP4 STREAM OUTPUT (INCLUDES DASH+HLS FMP4) - NO ARGUMENT REQUIRED]
        --background [RUN IN BACKGROUND - NOT YET FULLY SUPPORTED]
 
 Example:
@@ -147,13 +149,10 @@ to reread the /etc/sysctl.conf file.<br>
 
 Features TODO List
 ------------------------------
-MP4 output mode (HLS and DASH) - still finishing DASH interop<br>
-    - DASH streaming now works on Roku, but I am still having trouble with Chrome and Edge using the DASHIF player- if anyone has some ideas on what the problem might be, that would be helpful.  It appears to be related to the timing (maybe the availabilityStartTime or publish time?). <br>
-
 HEVC repackaging<br>
 Background mode (run as Linux service)<br>
 REST API<br>
-Apache/Nginx integration guide (this is just mostly documentation)<br>
+Apache/Nginx integration guide (this is just mostly documentation- include info on json web tokens (JWT))
 Widevine integration<br>
 AC3 audio (combo AC3 and AAC)<br>
 WebVTT caption output<br>
@@ -176,5 +175,4 @@ Commercial Usage
 The application is free to use for commercial and/or private deployments (subject to GPL license).
 
 I do offer fee based consulting so please send me an email if you are interested in retaining me for any support issues or feature development.  I have several support models available and can provide more details upon request.  You can reach me at: cannonbeachgoonie@gmail.com
-
 

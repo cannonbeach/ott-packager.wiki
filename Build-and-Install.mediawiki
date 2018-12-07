@@ -77,29 +77,29 @@ The base port number is 51331 (plan is to make this configurable)<br>
 Troubleshooting
 ---------------
 The following methods are useful to diagnose issues:<br>
-****<br>****
-****1. Check for streaming network traffic<br>****
-****You can use tcpdump (or wireshark) to see if content is coming in on the network.<br>****
-****To see all of the UDP traffic on a specific network interface<br>****
-****<br>****
-****cannonbeach@insanitywave:$ sudo tcpdump -n udp -i eth0<br>****
-****17:45:26.293482 IP 10.0.0.5.46439 > 239.192.1.1.4400: UDP, length 1316<br>****
-****17:45:26.293987 IP 10.0.0.5.44706 > 239.192.1.1.4200: UDP, length 1316<br>****
-****17:45:26.294350 IP 10.0.0.5.44577 > 239.192.1.1.4000: UDP, length 1316<br>****
-****17:45:26.294738 IP 10.0.0.5.46439 > 239.192.1.1.4400: UDP, length 1316<br>****
-****If you are receiving traffic, it will display information about the packets on the interface.  You need to use Ctrl-C to break out and stop the capture.<br>****
-****<br>****
-****2. Multicast reception issues<br>****
-****<br>****
-****Check for the multicast route:<br>****
-****cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev eth0<br>****
-****<br>****
-****Check to make sure your multicast traffic is not being rejected by the kernel:<br>****
-****In /etc/sysctl.conf, there are two entries that control reverse-path filtering.  In some instances depending on how your network is setup, you may have to disable reverse-path filtering.  Older variations of Linux had this enabled by default, but it can cause issues with multicast coming from a different subnet.<br>****
-****<br>****
-****net.ipv4.conf.default.rp_filter=0<br>****
-****net.ipv4.conf.all.rp_filter=0<br>****
-****<br>****
-****You can then run:<br>****
-****cannonbeach@insanitywave:$ sudo sysctl -p<br>****
-****to reread the /etc/sysctl.conf file.<br>****
+<br>
+1. Check for streaming network traffic<br>
+You can use tcpdump (or wireshark) to see if content is coming in on the network.<br>
+To see all of the UDP traffic on a specific network interface<br>
+<br>
+cannonbeach@insanitywave:$ sudo tcpdump -n udp -i eth0<br>
+17:45:26.293482 IP 10.0.0.5.46439 > 239.192.1.1.4400: UDP, length 1316<br>
+17:45:26.293987 IP 10.0.0.5.44706 > 239.192.1.1.4200: UDP, length 1316<br>
+17:45:26.294350 IP 10.0.0.5.44577 > 239.192.1.1.4000: UDP, length 1316<br>
+17:45:26.294738 IP 10.0.0.5.46439 > 239.192.1.1.4400: UDP, length 1316<br>
+If you are receiving traffic, it will display information about the packets on the interface.  You need to use Ctrl-C to break out and stop the capture.<br>
+<br>
+2. Multicast reception issues<br>
+<br>
+Check for the multicast route:<br>
+cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev eth0<br>
+<br>
+Check to make sure your multicast traffic is not being rejected by the kernel:<br>
+In /etc/sysctl.conf, there are two entries that control reverse-path filtering.  In some instances depending on how your network is setup, you may have to disable reverse-path filtering.  Older variations of Linux had this enabled by default, but it can cause issues with multicast coming from a different subnet.<br>
+<br>
+net.ipv4.conf.default.rp_filter=0<br>
+net.ipv4.conf.all.rp_filter=0<br>
+<br>
+You can then run:<br>
+cannonbeach@insanitywave:$ sudo sysctl -p<br>
+to reread the /etc/sysctl.conf file.<br>

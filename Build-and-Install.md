@@ -35,7 +35,7 @@ This command line tells the application that there are two unicast sources that 
 
 cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev eth0
 
-You should also be aware that the fillet application creates a runtime cache file in the /var/tmp directory for each instance that is run.  The cache file is uniquely identified by the "--identity" flag provided as a parameter.  It follows the format of: /var/tmp/hlsmux_state_#### where #### is the identifier you provided.  If you want to start your session from a clean state, then you should remove this state file.  All of the sequence numbering will restart and all statistics will be cleared as well.  It is also good practice when updating to a new version of the software to remove that file.  I do add fields to this file and I have not made it backwards compatible.
+You should also be aware that the fillet application creates a runtime cache file in the /var/tmp directory for each instance that is run.  The cache file is uniquely identified by the "--identity" flag provided as a parameter.  It follows the format of: /var/tmp/hlsmux_state_NNNN where NNNN is the identifier you provided.  If you want to start your session from a clean state, then you should remove this state file.  All of the sequence numbering will restart and all statistics will be cleared as well.  It is also good practice when updating to a new version of the software to remove that file.  I do add fields to this file and I have not made it backwards compatible.
 
 Background Mode Operation
 
@@ -67,7 +67,7 @@ curl -X POST http://10.0.0.200:51331/start         (starts the processing)<br>
 curl -X POST http://10.0.0.200:51331/new           (creates a new background process-TBD)<br>
 curl -X POST http://10.0.0.200:51331/respawn       (this kills the process and makes it respawn)<br>
 curl -X POST http://10.0.0.200:51331/softrestart   <br>
-curl -X POST http://10.0.0.200:51331/hardrestart   (this removes the /var/tmp/hlsmux_state_#### file)<br>
+curl -X POST http://10.0.0.200:51331/hardrestart   (this removes the /var/tmp/hlsmux_state_NNNN file)<br>
 curl -X GET http://10.0.0.200:51331/status         (returns back json formatted status information)<br>
 curl -X GET http://10.0.0.200:51331/ping           (should return back a pong)<br>
 <br>

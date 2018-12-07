@@ -39,40 +39,41 @@ You should also be aware that the fillet application creates a runtime cache fil
 
 Background Mode Operation
 -------------------------
-The background mode operation is geared more for larger scale deployments and has logic in place to restart if problems occur.  It is not entirely finished, but the application can be launched in background mode as follows:
-
-cannonbeach@insanitywave:$ sudo ./fillet --background
-
-And it will launch a main "watchdog" process and several worker processes.  The background mode will take "seed" parameters from configuration files that are placed in the /opt/fillet directory.  
-
-A sample configuration is as follows:
-This file is named /opt/fillet/session1.config, where the represents a unique instance of the application.  The number of worker processes that spawn will be based on the number of session configuration files present in the /opt/fillet directory when the application is launched in the background mode.
-
-; sample configuration file
-streams=4
-source=0.0.0.0:4000:enp0s25
-source=0.0.0.0:4100:enp0s25
-source=0.0.0.0:4200:enp0s25
-source=0.0.0.0:4300:enp0s25
-hls_ts=yes
-dash=yes
-segment_length=2
-window_size=8
-rollover=128
-manifest=/var/www/html/hls
-
-API - very primitive at the moment (not available in command line version, only background version)
-curl -X POST http://10.0.0.200:51331/stop          (stops the processing)
-curl -X POST http://10.0.0.200:51331/start         (starts the processing)
-curl -X POST http://10.0.0.200:51331/new           (creates a new background process-TBD)
-curl -X POST http://10.0.0.200:51331/respawn       (this kills the process and makes it respawn)
-curl -X POST http://10.0.0.200:51331/softrestart   
-curl -X POST http://10.0.0.200:51331/hardrestart   (this removes the /var/tmp/hlsmux_state_#### file)
-curl -X GET http://10.0.0.200:51331/status         (returns back json formatted status information)
-curl -X GET http://10.0.0.200:51331/ping           (should return back a pong)
-
-The base port number is 51331 (plan is to make this configurable)
-
+The background mode operation is geared more for larger scale deployments and has logic in place to restart if problems occur.  It is not entirely finished, but the application can be launched in background mode as follows:<br>
+<br>
+cannonbeach@insanitywave:$ sudo ./fillet --background<br>
+<br>
+And it will launch a main "watchdog" process and several worker processes.  The background mode will take "seed" parameters from configuration files that are placed in the /opt/fillet directory.  <br>
+<br>
+A sample configuration is as follows:<br>
+This file is named /opt/fillet/session1.config, where the represents a unique instance of the application.  The number of worker processes that spawn will be based on the number of session configuration files present in the /opt/fillet directory when the application is launched in the background mode.<br>
+<br>
+; sample configuration file<br>
+streams=4<br>
+source=0.0.0.0:4000:enp0s25<br>
+source=0.0.0.0:4100:enp0s25<br>
+source=0.0.0.0:4200:enp0s25<br>
+source=0.0.0.0:4300:enp0s25<br>
+hls_ts=yes<br>
+dash=yes<br>
+segment_length=2<br>
+window_size=8<br>
+rollover=128<br>
+manifest=/var/www/html/hls<br>
+<br>
+API - very primitive at the moment (not available in command line version, only background version)<br>
+curl -X POST http://10.0.0.200:51331/stop          (stops the processing)<br>
+curl -X POST http://10.0.0.200:51331/start         (starts the processing)<br>
+curl -X POST http://10.0.0.200:51331/new           (creates a new background process-TBD)<br>
+curl -X POST http://10.0.0.200:51331/respawn       (this kills the process and makes it respawn)<br>
+curl -X POST http://10.0.0.200:51331/softrestart   <br>
+curl -X POST http://10.0.0.200:51331/hardrestart   (this removes the /var/tmp/hlsmux_state_#### file)<br>
+curl -X GET http://10.0.0.200:51331/status         (returns back json formatted status information)<br>
+curl -X GET http://10.0.0.200:51331/ping           (should return back a pong)<br>
+<br>
+<br>
+The base port number is 51331 (plan is to make this configurable)<br>
+<br>
 Troubleshooting
 ---------------
 The following methods are useful to diagnose issues:<br>

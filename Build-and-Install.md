@@ -38,7 +38,7 @@ cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev e
 You should also be aware that the fillet application creates a runtime cache file in the /var/tmp directory for each instance that is run.  The cache file is uniquely identified by the "--identity" flag provided as a parameter.  It follows the format of: /var/tmp/hlsmux_state_#### where #### is the identifier you provided.  If you want to start your session from a clean state, then you should remove this state file.  All of the sequence numbering will restart and all statistics will be cleared as well.  It is also good practice when updating to a new version of the software to remove that file.  I do add fields to this file and I have not made it backwards compatible.
 
 Background Mode Operation
--------------------------
+
 The background mode operation is geared more for larger scale deployments and has logic in place to restart if problems occur.  It is not entirely finished, but the application can be launched in background mode as follows:<br>
 <br>
 cannonbeach@insanitywave:$ sudo ./fillet --background<br>

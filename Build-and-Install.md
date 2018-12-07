@@ -27,7 +27,7 @@ usage: fillet [options]
        --dash       [ENABLE FRAGMENTED MP4 STREAM OUTPUT (INCLUDES DASH+HLS FMP4) - NO ARGUMENT REQUIRED]
        --background [RUN IN BACKGROUND - NOT YET FULLY SUPPORTED]
 
-Example:
+Command Line Example Usage:
 
 cannonbeach@insanitywave:$ sudo ./fillet --sources 2 --ip 127.0.0.1:4000,127.0.0.1:4200 --interface lo --window 5 --segment 5 --manifest /var/www/html/hls --identity 1000
 

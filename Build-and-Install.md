@@ -25,7 +25,7 @@ usage: fillet [options]
        --identity   [RUNTIME IDENTITY - any number, but must be unique across multiple instances of fillet]
        --hls        [ENABLE TRADITIONAL HLS TRANSPORT STREAM OUTPUT - NO ARGUMENT REQUIRED]
        --dash       [ENABLE FRAGMENTED MP4 STREAM OUTPUT (INCLUDES DASH+HLS FMP4) - NO ARGUMENT REQUIRED]
-       --background [RUN IN BACKGROUND - NOT YET FULLY SUPPORTED]
+       --background [RUN IN BACKGROUND]
 
 Command Line Example Usage:
 
@@ -34,6 +34,44 @@ cannonbeach@insanitywave:$ sudo ./fillet --sources 2 --ip 127.0.0.1:4000,127.0.0
 This command line tells the application that there are two unicast sources that contain audio and video on the loopback interface.  The manifests and output files will be placed into the /var/www/html/hls directory.  If you are using multicast, please make sure you have multicast routes in place on the interface you are using, otherwise you will *not* receive the traffic.
 
 cannonbeach@insanitywave:$ sudo route add -net 224.0.0.0 netmask 240.0.0.0 dev eth0
+
+You should also be aware that the fillet application creates a runtime cache file in the /var/tmp directory for each instance that is run.  The cache file is uniquely identified by the "--identity" flag provided as a parameter.  It follows the format of: /var/tmp/hlsmux_state_#### where #### is the identifier you provided.  If you want to start your session from a clean state, then you should remove this state file.  All of the sequence numbering will restart and all statistics will be cleared as well.  It is also good practice when updating to a new version of the software to remove that file.  I do add fields to this file and I have not made it backwards compatible.
+
+Background Mode Operation
+-------------------------
+The background mode operation is geared more for larger scale deployments and has logic in place to restart if problems occur.  It is not entirely finished, but the application can be launched in background mode as follows:
+
+cannonbeach@insanitywave:$ sudo ./fillet --background
+
+And it will launch a main "watchdog" process and several worker processes.  The background mode will take "seed" parameters from configuration files that are placed in the /opt/fillet directory.  
+
+A sample configuration is as follows:
+This file is named /opt/fillet/session1.config, where the represents a unique instance of the application.  The number of worker processes that spawn will be based on the number of session configuration files present in the /opt/fillet directory when the application is launched in the background mode.
+
+; sample configuration file
+streams=4
+source=0.0.0.0:4000:enp0s25
+source=0.0.0.0:4100:enp0s25
+source=0.0.0.0:4200:enp0s25
+source=0.0.0.0:4300:enp0s25
+hls_ts=yes
+dash=yes
+segment_length=2
+window_size=8
+rollover=128
+manifest=/var/www/html/hls
+
+API - very primitive at the moment (not available in command line version, only background version)
+curl -X POST http://10.0.0.200:51331/stop          (stops the processing)
+curl -X POST http://10.0.0.200:51331/start         (starts the processing)
+curl -X POST http://10.0.0.200:51331/new           (creates a new background process-TBD)
+curl -X POST http://10.0.0.200:51331/respawn       (this kills the process and makes it respawn)
+curl -X POST http://10.0.0.200:51331/softrestart   
+curl -X POST http://10.0.0.200:51331/hardrestart   (this removes the /var/tmp/hlsmux_state_#### file)
+curl -X GET http://10.0.0.200:51331/status         (returns back json formatted status information)
+curl -X GET http://10.0.0.200:51331/ping           (should return back a pong)
+
+The base port number is 51331 (plan is to make this configurable)
 
 Troubleshooting
 ---------------

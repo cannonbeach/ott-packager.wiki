@@ -1,3 +1,5 @@
+The best and most efficient way to deploy fillet is to containerize it and run it as a micro-service on Linux clusters.  So far I have found Docker to be the best out of all the technologies that I have had a chance to use for containerizing applications and turning them into services.  
+
 Build and save the Docker image:
 
 1.  Build the Docker image (this is based on the Dockerfile - modify as needed)

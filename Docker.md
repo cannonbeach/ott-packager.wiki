@@ -16,7 +16,7 @@ Build and save the Docker image:
 
 4.  Run the Docker image
 
-**cannonbeach@insomniacoffee:$: sudo docker run -itd --net=host -p 4000:4000 --name livestream1 --restart=unless-stopped -v /var/www/html/hls:/var/www/html/hls dockerfillet /usr/bin/fillet --sources 3 --window 20 --segment 2 --ip 0.0.0.0:4000,0.0.0.0:4200,0.0.0.0:4300 --interface enp0s25 --manifest /var/www/html/hls --identity 20 --hls --dash**
+**cannonbeach@insomniacoffee:$: sudo docker run -itd --net=host --name livestream1 --restart=unless-stopped -v /var/www/html/hls:/var/www/html/hls dockerfillet /usr/bin/fillet --sources 3 --window 20 --segment 2 --ip 0.0.0.0:4000,0.0.0.0:4200,0.0.0.0:4300 --interface enp0s25 --manifest /var/www/html/hls --identity 20 --hls --dash**
 
 5.  Check the Docker container
 

@@ -103,7 +103,5 @@ I could also really use some test content with SCTE35.  If anyone has any, pleas
 
 Commercial Usage
 ----------------
-The application is free to use for commercial and/or private deployments (subject to GPL license).
-
 I do offer fee based consulting so please send me an email if you are interested in retaining me for any support issues or feature development.  I have several support models available and can provide more details upon request.  You can reach me at: cannonbeachgoonie@gmail.com
 

@@ -7,7 +7,7 @@ This will return a "servicenum" field for the new service that you've created:
 {"servicenum":1566265416}
 ```
 
-where newsource_transcode.json is as follows:
+where **newsource_transcode.json** is as follows:
 
 ```
 {

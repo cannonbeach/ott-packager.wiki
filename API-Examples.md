@@ -75,7 +75,7 @@ curl --verbose -X POST http://127.0.0.1:8080/api/v1/start_service/1566265416
 curl --verbose -X POST http://127.0.0.1:8080/api/v1/stop_service/1566265416
 ```
 
-# You can then get the service status by querying the serviceindex (to get the service index, you need to query the list of services)
+# Getting the Service Status
 
 ```
 curl http://127.0.0.1:8080/api/v1/get_service_status/1566265416

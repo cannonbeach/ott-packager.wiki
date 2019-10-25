@@ -1,8 +1,8 @@
 # Hardware Recommendations
 ------------------------
-<br>
+
 ### For the repackaging service:
-<br>
+
 If you are not using the audio/video decoding/encoding service, the hardware requirements are extremely minimal.  If you run your origin server (like apache/nginx) on the same system as the packager, then you may need some additional network and/or disk capacity to guarantee a certain level of throughput.  
 
 ### For the transcoding service:

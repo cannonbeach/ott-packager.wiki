@@ -1,6 +1,6 @@
 Installation
 ------------
-The software install guide here is for Ubuntu 16.04 server only, however, you can run this on older/newer versions of Ubuntu as well as in Docker containers for AWS/Google cloud based deployments.<br>
+The software install guide here is for Ubuntu 20.04 server only, however, you can run this on older/newer versions of Ubuntu as well as in Docker containers for AWS/Google cloud based deployments.<br>
 <br>
 cannonbeach@insanitywave:$ sudo apt install git<br>
 cannonbeach@insanitywave:$ sudo apt install build-essential<br>

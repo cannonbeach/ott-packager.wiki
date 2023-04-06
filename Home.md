@@ -1,6 +1,6 @@
-------------
+-------------
 Introduction
-------------
+-------------
 This application is intended to serve as a reliable and scalable OTT streaming repackager to deliver content as part of an overall media streaming platform.  There are two key variations of OTT streaming technologies that this software accommodates:
 <br>
 1.  HLS (HTTP Live Streaming) - most notably developed by Apple and very widely supported<br>

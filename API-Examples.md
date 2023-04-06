@@ -1,4 +1,4 @@
-# Example for creating a new transcoding service via the API:
+# Example for creating a new transcoding service through the API:
 ```
 curl --verbose -d "@newsource_transcode.json" -H "Content-Type: application/json" -X POST http://localhost:8080/api/v1/newsource
 ```

@@ -1,5 +1,5 @@
 # Hardware Recommendations
-------------------------
+--------------------------
 
 ### For the repackaging service:
 
